@@ -2,6 +2,11 @@
 
 Karabağlar, İzmir’deki Derintaş Mermer, Granit, İnşaat atölyesinin tek sayfalık, derleme adımı gerektirmeyen statik web sitesi.
 
+## Canlı adres ve yayınlama
+
+- **Adres:** `https://derintasmermer.com/`
+- **Yayınlama:** Site, Render üzerinde statik site olarak barındırılır. `main` dalına yapılan her push otomatik olarak yeni bir yayın başlatır (derleme komutu boş, yayın dizini `.`).
+
 ## Dosyalar
 
 - `index.html` — Ana sayfa (4 bölüm: 01 Atölye, 02 Malzemeler, 03 Teklif ve iletişim, 04 Atölyenin yeri), satır içi SVG taş dokuları ve tezgâh krokisi.
@@ -9,6 +14,8 @@ Karabağlar, İzmir’deki Derintaş Mermer, Granit, İnşaat atölyesinin tek s
 - `assets/js/site.js` — İsteğe bağlı kademeli iyileştirmeler: “Adresi kopyala” düğmesi, üst menüde `aria-current`, `< 36em` sabit alt çubuk ve görünür olunca bir kez çizilen tezgâh krokisi. Sayfa JavaScript kapalıyken de eksiksiz çalışır.
 - `assets/img/favicon.svg` — Derintaş mavisinde “D” monogramı.
 - `404.html` — Aynı görünümde Türkçe 404 sayfası.
+- `robots.txt` ve `sitemap.xml` — Arama motorları için tarama ve site haritası dosyaları.
+- `google0f17736539b2a173.html` ve `google312119a0a827b89b.html` — Google Search Console doğrulama dosyaları.
 - `ASSETS.md` — Görsel ve yazı tipi kaynak/lisans kaydı.
 
 ## Yerelde görüntüleme
@@ -25,4 +32,3 @@ Derleme aracı veya paket kurulumu gerekmez:
 ## Notlar
 
 - Harici istek (CDN, Google Fonts, analitik, gömülü harita) yoktur. Tek dış bağlantılar `tel:`, `wa.me` ve Google Haritalar yol tarifidir.
-- `index.html` içinde `og:image` için bir `TODO` notu bırakılmıştır; paylaşım görseli hazırlandığında eklenebilir.
