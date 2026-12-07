@@ -53,7 +53,7 @@
       if (id) linkById[id] = link;
     });
 
-    var trackedSections = ["atolye", "malzemeler", "teklif", "iletisim"]
+    var trackedSections = ["atolye", "malzemeler", "uygulamalar", "teklif", "iletisim"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -155,7 +155,7 @@
     syncStickyBar();
   }
 
-  /* 4 · Tezgâh krokisi (3.1) görünüm alanına girince bir kez çizilir */
+  /* 4 · Tezgâh krokisi (4.1) görünüm alanına girince bir kez çizilir */
   var sketch = document.querySelector(".sketch");
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 

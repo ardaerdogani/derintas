@@ -1,6 +1,6 @@
 # Görsel ve yazı tipi kaydı (ASSETS)
 
-Bu sitedeki taş görselleri (1.1, sosyal paylaşım görseli ve 2.1–2.6) **yapay zekâyla üretilmiş** temsili malzeme görselleridir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya tamamlanmış bir işi göstermez.
+Bu sitedeki taş ve uygulama görselleri (1.1, sosyal paylaşım görseli, 2.1–2.6 ve 3.1–3.6) **yapay zekâyla üretilmiş** temsili görsellerdir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya geçmişte tamamlanmış gerçek bir işi göstermez; 3.1–3.6 yalnızca atölyenin ölçünüze göre yapabileceği işlere örnektir.
 
 ## Yapay zekâyla üretilen görseller
 
@@ -17,6 +17,12 @@ Tüm kaynak dosyalar **Google Gemini** ile **2026-12-07** tarihinde üretilmiş,
 | `assets/img/granit-tane-detay-450.webp` | Granit detay `2.4` | `assets/source/granit-tane.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | İri mika pullarından uzak sol alt bölgeden `(112, 462, 562, 912)` koordinatlarıyla ölçeklemesiz `450×450` kırpıldı; WebP (kalite 80, `method=6`). `2.3` üzerindeki `.loupe` çerçevesi aynı alana (`left: 10.9375%; top: 45.1172%; width/height: 43.9453%`) yerleştirildi. |
 | `assets/img/porselen-levha-640.webp`<br>`assets/img/porselen-levha-1100.webp`<br>`assets/img/porselen-levha-1700.webp` | Porselen ana görsel `2.5` | `assets/source/porselen-levha.jpg` (`1792×2400`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `640×857`, `1100×1473` ve `1700×2277` boyutlarında WebP (kalite 80, `method=6`, Lanczos). |
 | `assets/img/porselen-kenar-450.webp`<br>`assets/img/porselen-kenar-900.webp` | Porselen detay `2.6` | `assets/source/porselen-kenar.jpg` (`1792×2400`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `450×603` ve `900×1205` boyutlarında WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-mutfak-granit-480.webp`<br>`assets/img/uygulama-mutfak-granit-800.webp`<br>`assets/img/uygulama-mutfak-granit-1200.webp` | Uygulama `3.1` (istem #10) | `assets/source/uygulama-mutfak-granit.jpg` (`2400×1792`, 4:3) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. Web sürümlerinde su ısıtıcısı üzerindeki küçük logo (`x 2124–2158, y 1039–1080`) çelik dokuyla rötuşlandı ve üst raftaki baharat kavanozu etiketlerindeki yazılar temizlendi. `480×358`, `800×597` ve `1200×896` WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-mutfak-porselen-480.webp`<br>`assets/img/uygulama-mutfak-porselen-800.webp`<br>`assets/img/uygulama-mutfak-porselen-1200.webp` | Uygulama `3.2` (istem #11) | `assets/source/uygulama-mutfak-porselen.jpg` (`2400×1792`, 4:3) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. `480×358`, `800×597` ve `1200×896` WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-banyo-mermer-480.webp`<br>`assets/img/uygulama-banyo-mermer-800.webp`<br>`assets/img/uygulama-banyo-mermer-1200.webp` | Uygulama `3.3` (istem #12) | `assets/source/uygulama-banyo-mermer.jpg` (`1792×2400`, 3:4) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. Web sürümlerinde lavabo iç arka duvarındaki küçük oval marka amblemi (`x 734–786, y 1358–1382`) yatay doku kopyalamasıyla rötuşlandı. `480×643`, `800×1071` ve `1200×1607` WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-merdiven-480.webp`<br>`assets/img/uygulama-merdiven-800.webp`<br>`assets/img/uygulama-merdiven-1200.webp` | Uygulama `3.4` (istem #13) | `assets/source/uygulama-merdiven.jpg` (`1792×2400`, 3:4) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. `480×643`, `800×1071` ve `1200×1607` WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-duvar-porselen-480.webp`<br>`assets/img/uygulama-duvar-porselen-800.webp`<br>`assets/img/uygulama-duvar-porselen-1200.webp` | Uygulama `3.5` (istem #14) | `assets/source/uygulama-duvar-porselen.jpg` (`2400×1792`, 4:3) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. `480×358`, `800×597` ve `1200×896` WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/uygulama-pencere-mermer-480.webp`<br>`assets/img/uygulama-pencere-mermer-800.webp`<br>`assets/img/uygulama-pencere-mermer-1200.webp` | Uygulama `3.6` (istem #15) | `assets/source/uygulama-pencere-mermer.jpg` (`2400×1792`, 4:3) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili uygulama örneği) | Kırpılmadı. `480×358`, `800×597` ve `1200×896` WebP (kalite 80, `method=6`, Lanczos). |
 
 ### Kullanılan istemler (prompts)
 
@@ -46,12 +52,30 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 8. **`porselen-kenar.jpg` (Porselen kenarı, 2.6):**
    > Photorealistic macro photograph, 3:4 portrait, of the corner of a single thin porcelain slab lying flat on a plain warm off-white surface (around #f5f2eb), seen from a low angle. The top face shows a white surface with soft grey marble-like veins; the cut edge, about 12 millimetres thick, is straight, crisp and slightly eased, showing a fine, even, uniform body. Soft daylight from the left, a gentle shadow under the slab, shallow depth of field. Very high detail, true colours. No people, no hands, no tools, no text, no logos.
 
+9. **`uygulama-mutfak-granit.jpg` (Uygulama 3.1, `IMAGE-PROMPTS.md` #10):**
+   > Photorealistic interior photograph, 4:3 landscape, of a modest modern kitchen in a Turkish apartment. A polished dark granite countertop with black, bluish-grey and cream grains runs along an L-shaped run of plain white cabinets, with an undermount stainless sink, a built-in hob and a matching granite upstand about 10 centimetres high. Clean straight front edge, about 3 centimetres thick, with a slightly eased profile. A few everyday things: a wooden chopping board, a bowl of lemons, a kettle. Soft daylight from a window on the left. No people, no text, no logos, no brand names.
+
+10. **`uygulama-mutfak-porselen.jpg` (Uygulama 3.2, `IMAGE-PROMPTS.md` #11):**
+    > Photorealistic interior photograph, 4:3 landscape, of a bright open-plan kitchen in a Turkish apartment. A kitchen island topped with a large white porcelain slab with soft grey marble-like veins; the veins continue unbroken down the waterfall end panel to the floor. The top is thin, about 12 millimetres, with a crisp mitred edge. Light oak cabinets, two simple stools, a glass vase with green branches. Soft daylight from large windows. No people, no text, no logos, no brand names.
+
+11. **`uygulama-banyo-mermer.jpg` (Uygulama 3.3, `IMAGE-PROMPTS.md` #12):**
+    > Photorealistic interior photograph, 3:4 portrait, of a small modern bathroom in a Turkish apartment. A white marble vanity top with fine grey veins sits on a wall-hung walnut cabinet, with a white undermount basin, a simple chrome wall tap and a round mirror above. The marble also forms a low upstand along the wall. Folded white towel, a small plant. Soft daylight from a frosted window. No people, no text, no logos, no brand names.
+
+12. **`uygulama-merdiven.jpg` (Uygulama 3.4, `IMAGE-PROMPTS.md` #13):**
+    > Photorealistic interior photograph, 3:4 portrait, of a staircase in a Turkish apartment building entrance, seen from the bottom step looking up. Each tread is a polished light grey granite slab with a clean, rounded front edge and a matching riser; the treads are evenly spaced and perfectly level. Plain off-white walls, a simple black metal handrail, daylight from a window on the landing. No people, no text, no logos, no door numbers.
+
+13. **`uygulama-duvar-porselen.jpg` (Uygulama 3.5, `IMAGE-PROMPTS.md` #14):**
+    > Photorealistic interior photograph, 4:3 landscape, of a calm living room in a Turkish apartment. One wall behind a low oak TV unit is clad floor to ceiling in large-format porcelain slabs with a warm grey stone-like texture, in a few large panels with very thin, straight joints. A simple sofa corner, a floor lamp and a rug in the foreground. Soft afternoon daylight from the side. No people, no television picture, no text, no logos, no brand names.
+
+14. **`uygulama-pencere-mermer.jpg` (Uygulama 3.6, `IMAGE-PROMPTS.md` #15):**
+    > Photorealistic interior photograph, 4:3 landscape, of a bright bedroom corner in a Turkish apartment. A deep white marble window sill with soft grey veins under a large window, and a matching marble threshold at the open balcony door, both with clean, slightly rounded front edges. Light sheer curtains, a potted plant on the sill, plain walls, daylight streaming in. The view outside is soft and out of focus. No people, no text, no logos.
+
 ## Bu site için çizilen görseller
 
 | Görsel | Konum | Kaynak | Lisans | Notlar ve düzenlemeler |
 |---|---|---|---|---|
 | `assets/img/favicon.svg` | Sekme simgesi | Bu site için çizildi | Siteyle aynı (özgün çizim) | Derintaş mavisi (`#1a2f55`) zemin üzerinde krem (`#f5f2eb`) “D” monogramı. |
-| Mutfak tezgâhı krokisi (`3.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
+| Mutfak tezgâhı krokisi (`4.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
 
 ## Yazı tipleri
 

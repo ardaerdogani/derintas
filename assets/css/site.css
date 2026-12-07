@@ -306,7 +306,7 @@ figcaption {
 .nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 1.25rem;
+  gap: 0.15rem 0.9rem;
 }
 .nav a {
   display: inline-flex;
@@ -600,7 +600,45 @@ figcaption {
   max-width: 68ch;
 }
 
-/* ---------- 03 · Teklif ve iletişim ---------- */
+/* ---------- 03 · Uygulamalar ---------- */
+.applications {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+
+.applications__grid {
+  column-count: 1;
+  column-gap: var(--gap);
+}
+.applications__item {
+  break-inside: avoid;
+  margin-bottom: clamp(1.75rem, 2.75vw, 2.5rem);
+}
+
+@media (min-width: 44em) {
+  .applications__grid {
+    column-count: 2;
+  }
+}
+
+.applications__cta {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.applications__cta p {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+/* ---------- 04 · Teklif ve iletişim ---------- */
 .enquiry {
   padding-block: var(--section);
   background: var(--paper-deep);
@@ -786,7 +824,7 @@ figcaption {
   }
 }
 
-/* ---------- 04 · Atölyenin yeri ---------- */
+/* ---------- 05 · Atölyenin yeri ---------- */
 .find {
   padding-block: var(--section);
 }
@@ -1130,6 +1168,39 @@ figcaption {
     background: #ffffff;
     border: 0;
     padding-block: 10pt;
+  }
+
+  .applications {
+    background: #ffffff;
+    border: 0;
+    border-bottom: 1pt solid #cccccc;
+    padding-block: 6pt 10pt;
+    margin-bottom: 10pt;
+  }
+  .applications .stone-frame,
+  .applications__cta {
+    display: none !important;
+  }
+  .applications .section-head {
+    margin-bottom: 6pt;
+  }
+  .applications .section-head h2 {
+    font-size: 14pt;
+  }
+  .applications__grid {
+    display: grid;
+    column-count: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 3pt 16pt;
+  }
+  .applications__item {
+    margin-bottom: 0;
+  }
+  .applications__grid figcaption {
+    margin-top: 0;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    color: #000000;
   }
 
   .section-head {
