@@ -74,7 +74,9 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 
 | Görsel | Konum | Kaynak | Lisans | Notlar ve düzenlemeler |
 |---|---|---|---|---|
-| `assets/img/favicon.svg` | Sekme simgesi | Bu site için çizildi | Siteyle aynı (özgün çizim) | Derintaş mavisi (`#1a2f55`) zemin üzerinde krem (`#f5f2eb`) “D” monogramı. |
+| `assets/img/favicon.svg` | Sekme simgesi (ana) | Bu site için çizildi | Siteyle aynı (özgün çizim) | Derintaş mavisi (`#1a2f55`) zemin üzerinde krem (`#f5f2eb`) “D” monogramı. |
+| `assets/img/favicon-96.png` | Sekme ve arama simgesi (`96×96`) | `assets/img/favicon.svg`’den türetildi | Siteyle aynı (özgün çizim) | Python Pillow (12.3.0) ile 16× üst örnekleme ve Lanczos küçültmeyle `96×96` PNG olarak üretildi; yuvarlatılmış köşeler ve saydamlık korundu. |
+| `assets/img/apple-touch-icon.png` | Apple ana ekran simgesi (`180×180`) | `assets/img/favicon.svg`’den türetildi | Siteyle aynı (özgün çizim) | Python Pillow (12.3.0) ile `180×180` opak PNG olarak üretildi; iOS köşe maskelemesine uyumlu olması için dış köşeler tam `#1a2f55` zeminle dolduruldu. |
 | Mutfak tezgâhı krokisi (`4.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
 
 ## Yazı tipleri

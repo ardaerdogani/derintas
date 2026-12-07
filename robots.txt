@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/source/
+Disallow: /*.md$
 
 Sitemap: https://derintasmermer.com/sitemap.xml

@@ -1,6 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://derintasmermer.com/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/mermer-granit-yan-isik-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/mermer-damar-yakin-896.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/mermer-damar-detay-896.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/granit-tane-yakin-1024.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/granit-tane-detay-450.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/porselen-levha-1700.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/porselen-kenar-900.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-mutfak-granit-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-mutfak-porselen-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-banyo-mermer-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-merdiven-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-duvar-porselen-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://derintasmermer.com/assets/img/uygulama-pencere-mermer-1200.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
