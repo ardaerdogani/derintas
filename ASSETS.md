@@ -1,6 +1,6 @@
 # Görsel ve yazı tipi kaydı (ASSETS)
 
-Bu sitedeki taş görselleri (1.1, sosyal paylaşım görseli ve 2.1–2.4) **yapay zekâyla üretilmiş** temsili malzeme görselleridir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya tamamlanmış bir işi göstermez.
+Bu sitedeki taş görselleri (1.1, sosyal paylaşım görseli ve 2.1–2.6) **yapay zekâyla üretilmiş** temsili malzeme görselleridir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya tamamlanmış bir işi göstermez.
 
 ## Yapay zekâyla üretilen görseller
 
@@ -15,6 +15,8 @@ Tüm kaynak dosyalar **Google Gemini** ile **2026-12-07** tarihinde üretilmiş,
 | `assets/img/mermer-damar-detay-450.webp`<br>`assets/img/mermer-damar-detay-896.webp` | Mermer detay `2.2` | `assets/source/mermer-detay.jpg` (`896×1200`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `450×603` ve özgün `896×1200` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `900w` büyütme olacağı için üretilmedi. |
 | `assets/img/granit-tane-yakin-600.webp`<br>`assets/img/granit-tane-yakin-1000.webp`<br>`assets/img/granit-tane-yakin-1024.webp` | Granit ana görsel `2.3` | `assets/source/granit-tane.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı. `600×600`, `1000×1000` ve özgün `1024×1024` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `1500w` büyütme olacağı için üretilmedi. |
 | `assets/img/granit-tane-detay-450.webp` | Granit detay `2.4` | `assets/source/granit-tane.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | İri mika pullarından uzak sol alt bölgeden `(112, 462, 562, 912)` koordinatlarıyla ölçeklemesiz `450×450` kırpıldı; WebP (kalite 80, `method=6`). `2.3` üzerindeki `.loupe` çerçevesi aynı alana (`left: 10.9375%; top: 45.1172%; width/height: 43.9453%`) yerleştirildi. |
+| `assets/img/porselen-levha-640.webp`<br>`assets/img/porselen-levha-1100.webp`<br>`assets/img/porselen-levha-1700.webp` | Porselen ana görsel `2.5` | `assets/source/porselen-levha.jpg` (`1792×2400`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `640×857`, `1100×1473` ve `1700×2277` boyutlarında WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/porselen-kenar-450.webp`<br>`assets/img/porselen-kenar-900.webp` | Porselen detay `2.6` | `assets/source/porselen-kenar.jpg` (`1792×2400`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `450×603` ve `900×1205` boyutlarında WebP (kalite 80, `method=6`, Lanczos). |
 
 ### Kullanılan istemler (prompts)
 
@@ -37,6 +39,12 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 
 6. **`granit-tane.jpg` (Granit yakın plan, 2.3 ve 2.4 kırpımı):**
    > Photorealistic close-up of a polished dark granite surface filling the entire 1:1 square frame, shot straight on. Densely packed interlocking crystals: black, bluish-grey and cream-white grains of about 2 to 8 millimetres, with sharp edges and a few glints of mica. Soft, even daylight, no glare, true colours. Extremely sharp and detailed from corner to corner, so that a small area can be cropped and enlarged. No slab edges, no objects, no text.
+
+7. **`porselen-levha.jpg` (Porselen levhalar, 2.5):**
+   > Photorealistic studio still life, 3:4 portrait. Three large, thin porcelain slabs lean side by side against a plain warm off-white wall (around #f5f2eb), slightly fanned so that each slab's thin, straight edge (about 12 millimetres) is clearly visible. Front slab: matte warm grey with a fine concrete-like texture. Middle slab: white with soft, marble-like grey veins and a satin sheen. Back slab: warm beige with a quiet stone-like texture. Raking daylight from the left, soft shadows to the right, plain floor of the same off-white. Calm, minimal, editorial product photography, 50mm lens. No people, no hands, no tools, no workshop interior, no kitchen, no text, no logos.
+
+8. **`porselen-kenar.jpg` (Porselen kenarı, 2.6):**
+   > Photorealistic macro photograph, 3:4 portrait, of the corner of a single thin porcelain slab lying flat on a plain warm off-white surface (around #f5f2eb), seen from a low angle. The top face shows a white surface with soft grey marble-like veins; the cut edge, about 12 millimetres thick, is straight, crisp and slightly eased, showing a fine, even, uniform body. Soft daylight from the left, a gentle shadow under the slab, shallow depth of field. Very high detail, true colours. No people, no hands, no tools, no text, no logos.
 
 ## Bu site için çizilen görseller
 

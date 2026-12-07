@@ -553,17 +553,20 @@ figcaption {
   }
   .stone__detail { max-width: none; }
 
-  /* Mermer düzeni 3:4 dikey ana görselle de dengeli çalışacak biçimde kuruldu */
-  .stone--marble .stone__main {
+  /* Mermer ve porselen düzeni 3:4 dikey ana görselle dengeli çalışacak biçimde kuruldu */
+  .stone--marble .stone__main,
+  .stone--porcelain .stone__main {
     grid-column: 1 / span 6;
     grid-row: 1 / span 2;
   }
-  .stone--marble .stone__text {
+  .stone--marble .stone__text,
+  .stone--porcelain .stone__text {
     grid-column: 7 / span 6;
     grid-row: 1;
     padding-left: clamp(0.75rem, 2.5vw, 2.5rem);
   }
-  .stone--marble .stone__detail {
+  .stone--marble .stone__detail,
+  .stone--porcelain .stone__detail {
     grid-column: 7 / span 4;
     grid-row: 2;
     align-self: start;
