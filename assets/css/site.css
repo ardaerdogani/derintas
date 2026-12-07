@@ -429,6 +429,25 @@ figcaption {
   font-weight: 500;
 }
 
+@media (min-width: 44em) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts__item {
+    padding: 1.25rem 1.5rem 1.25rem 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts__item:nth-child(even) {
+    padding-left: 1.5rem;
+    padding-right: 0;
+    border-right: 0;
+  }
+  .facts__item:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+
 @media (min-width: 56em) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -438,12 +457,19 @@ figcaption {
   .hero__text {
     justify-content: space-between;
   }
+}
+
+@media (min-width: 72em) {
   .facts {
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
   }
   .facts__item {
     padding: 1.35rem 1.5rem 1.35rem 0;
     border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .facts__item:nth-child(even) {
+    padding-right: 1.5rem;
     border-right: 1px solid var(--line);
   }
   .facts__item + .facts__item {
@@ -813,6 +839,38 @@ figcaption {
   font-weight: 500;
 }
 
+.hours {
+  margin-top: 1.75rem;
+  max-width: 24rem;
+}
+.hours__title {
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+.hours__list {
+  border-top: 1px solid var(--line);
+}
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+.hours__row dt {
+  color: var(--ink-soft);
+}
+.hours__row dd {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .find__note {
   margin-top: 1.5rem;
   color: var(--ink-soft);
@@ -1127,8 +1185,29 @@ figcaption {
   .find__grid {
     display: block;
   }
+  .find__details {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18pt;
+    align-items: start;
+    margin-top: 10pt;
+  }
+  .find__address address {
+    margin-top: 0;
+  }
   .address__lines {
     font-size: 14pt;
+  }
+  .hours {
+    margin-top: 0;
+    max-width: none;
+  }
+  .hours__row {
+    padding-block: 3pt;
+  }
+  .find__note {
+    margin-top: 10pt;
+    max-width: none;
   }
 
   a {

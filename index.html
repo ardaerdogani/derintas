@@ -37,7 +37,21 @@
     "addressRegion": "İzmir",
     "addressCountry": "TR"
   },
-  "geo": { "@type": "GeoCoordinates", "latitude": 38.376827, "longitude": 27.137070 }
+  "geo": { "@type": "GeoCoordinates", "latitude": 38.376827, "longitude": 27.137070 },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "15:00"
+    }
+  ]
 }
 </script>
 </head>
@@ -104,6 +118,10 @@
         <div class="facts__item">
           <dt>Adres</dt>
           <dd>Aşık Veysel Mahallesi, 5733/3 Sokak No:&nbsp;36, Karabağlar, İzmir</dd>
+        </div>
+        <div class="facts__item">
+          <dt>Çalışma saatleri</dt>
+          <dd>Hafta içi <span class="num">09.00–17.00</span> · Cumartesi <span class="num">09.00–15.00</span> · Pazar kapalı</dd>
         </div>
         <div class="facts__item">
           <dt>Telefon ve WhatsApp</dt>
@@ -287,12 +305,24 @@
       <div class="find__address">
         <p class="eyebrow"><span class="eyebrow__no">04</span> Atölyenin yeri</p>
         <h2 id="adres-baslik">Atölye burada.</h2>
-        <address>
-          <span class="address__name">Derintaş Mermer, Granit, İnşaat</span>
-          <span class="address__lines" id="adres-metni">Aşık Veysel Mahallesi<br>5733/3 Sokak No: 36<br>Karabağlar, İzmir</span>
-        </address>
-        <p class="coords"><span class="coords__label">Konum</span> <span class="num">38.376827, 27.137070</span></p>
-        <p class="find__note">Uğramadan önce bir telefon açın; atölyede olup olmadığımızı söyleriz, gerekirse yolu telefonda da tarif ederiz.</p>
+        <div class="find__details">
+          <div class="find__place">
+            <address>
+              <span class="address__name">Derintaş Mermer, Granit, İnşaat</span>
+              <span class="address__lines" id="adres-metni">Aşık Veysel Mahallesi<br>5733/3 Sokak No: 36<br>Karabağlar, İzmir</span>
+            </address>
+            <p class="coords"><span class="coords__label">Konum</span> <span class="num">38.376827, 27.137070</span></p>
+          </div>
+          <div class="hours">
+            <h3 class="hours__title">Çalışma saatleri</h3>
+            <dl class="hours__list">
+              <div class="hours__row"><dt>Pazartesi–Cuma</dt><dd class="num">09.00–17.00</dd></div>
+              <div class="hours__row"><dt>Cumartesi</dt><dd class="num">09.00–15.00</dd></div>
+              <div class="hours__row"><dt>Pazar</dt><dd>kapalı</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="find__note">Hafta içi akşam <span class="num">18.00–19.00</span>’a kadar atölyede olduğumuz günler de oluyor; saat dışında uğrayacaksanız önceden arayın, atölyede olup olmadığımızı söyleriz.</p>
       </div>
 
       <ul class="routes">
@@ -337,6 +367,7 @@
       <p class="footer__contact">
         <strong>Derintaş Mermer, Granit, İnşaat</strong><br>
         Aşık Veysel Mahallesi, 5733/3 Sokak No:&nbsp;36, Karabağlar, İzmir<br>
+        Hafta içi <span class="num">09.00–17.00</span>, Cumartesi <span class="num">09.00–15.00</span><br>
         <a href="tel:+905330306237" class="num">0533 030 62 37</a>
       </p>
     </div>
