@@ -1,15 +1,48 @@
 # Görsel ve yazı tipi kaydı (ASSETS)
 
-Bu sitedeki tüm görseller doğrudan bu site için çizilmiştir; dışarıdan indirilen fotoğraf ya da harici kaynak kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya tamamlanmış bir işi göstermez.
+Bu sitedeki taş görselleri (1.1, sosyal paylaşım görseli ve 2.1–2.4) **yapay zekâyla üretilmiş** temsili malzeme görselleridir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya tamamlanmış bir işi göstermez.
+
+## Yapay zekâyla üretilen görseller
+
+Tüm kaynak dosyalar **Google Gemini** ile **2026-12-07** tarihinde üretilmiş, özgün hâlleri `assets/source/` klasörüne kopyalanmış ve site için yerel sürümleri Python Pillow (12.3.0) ile üretilmiştir. Hiçbir görsel büyütülmemiştir (upscale yapılmamıştır).
+
+| Görsel (çıktılar) | Konum | Kaynak dosya ve boyut | Araç ve tarih | Lisans / durum | Düzenlemeler (kırpma, boyutlar, sıkıştırma) |
+|---|---|---|---|---|---|
+| `assets/img/mermer-granit-yan-isik-760.webp`<br>`assets/img/mermer-granit-yan-isik-1100.webp`<br>`assets/img/mermer-granit-yan-isik-1200.webp` | Açılış görseli `1.1` (≥ 36em) | `assets/source/hero-4x3.jpg` (`1200×896`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı. `760×567`, `1100×821` ve özgün `1200×896` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `1365w` büyütme olacağı için üretilmedi. |
+| `assets/img/mermer-granit-yan-isik-kare-600.webp`<br>`assets/img/mermer-granit-yan-isik-kare-1024.webp` | Açılış görseli `1.1` (< 36em, kare) | `assets/source/hero-1x1.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı. `600×600` ve özgün `1024×1024` boyutlarında WebP (kalite 80, `method=6`, Lanczos). |
+| `assets/img/paylasim-mermer-granit.jpg` | Sosyal paylaşım önizlemesi (`og:image`) | `assets/source/hero-16x9.jpg` (`1376×768`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Sol kenardaki pencere çerçevesi çıkarılarak `(176, 78, 1376, 708)` alanından ölçeklemesiz `1200×630` kırpıldı; aşamalı (progressive) optimize JPEG (kalite 84). |
+| `assets/img/mermer-damar-yakin-640.webp`<br>`assets/img/mermer-damar-yakin-896.webp` | Mermer ana görsel `2.1` | `assets/source/mermer-damar.jpg` (`896×1200`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `640×857` ve özgün `896×1200` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `1100w` ve `1700w` büyütme olacağı için üretilmedi. |
+| `assets/img/mermer-damar-detay-450.webp`<br>`assets/img/mermer-damar-detay-896.webp` | Mermer detay `2.2` | `assets/source/mermer-detay.jpg` (`896×1200`, 3:4 dikey) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı (3:4 dikey oran korundu). `450×603` ve özgün `896×1200` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `900w` büyütme olacağı için üretilmedi. |
+| `assets/img/granit-tane-yakin-600.webp`<br>`assets/img/granit-tane-yakin-1000.webp`<br>`assets/img/granit-tane-yakin-1024.webp` | Granit ana görsel `2.3` | `assets/source/granit-tane.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | Kırpılmadı. `600×600`, `1000×1000` ve özgün `1024×1024` boyutlarında WebP (kalite 80, `method=6`, Lanczos). `1500w` büyütme olacağı için üretilmedi. |
+| `assets/img/granit-tane-detay-450.webp` | Granit detay `2.4` | `assets/source/granit-tane.jpg` (`1024×1024`) | Google Gemini, 2026-12-07 | Yapay zekâ çıktısı (temsili malzeme görseli) | İri mika pullarından uzak sol alt bölgeden `(112, 462, 562, 912)` koordinatlarıyla ölçeklemesiz `450×450` kırpıldı; WebP (kalite 80, `method=6`). `2.3` üzerindeki `.loupe` çerçevesi aynı alana (`left: 10.9375%; top: 45.1172%; width/height: 43.9453%`) yerleştirildi. |
+
+### Kullanılan istemler (prompts)
+
+Kaynak istemler (Google Gemini, 2026-12-07):
+
+1. **`hero-4x3.jpg` (Açılış görseli, 4:3):**
+   > Photorealistic studio still life of natural stone, 4:3 landscape. A large polished slab of white marble with soft, flowing grey veins stands upright at the back. In front of it, slightly to the right, sits a rough-cut rectangular block of dark granite with visible black, bluish-grey and cream crystals. Strong raking daylight from the left skims across both surfaces, showing the polish of the marble and the grain of the granite, with long soft shadows falling to the right. Plain warm off-white background and floor (around #f5f2eb). Calm, minimal, editorial product photography, 50mm lens, camera slightly above eye level. No people, no hands, no tools, no workshop interior, no text, no logos.
+
+2. **`hero-1x1.jpg` (Açılış görseli, 1:1 kare):**
+   > The same scene as a 1:1 square photograph: a polished white marble slab with soft grey veins standing upright at the back, a rough-cut dark granite block with black, bluish-grey and cream crystals in front of it, slightly right of centre. Raking daylight from the left, long soft shadows to the right, plain warm off-white background and floor (around #f5f2eb). Both stones fully inside the frame with some space around them. Photorealistic, minimal, editorial product photography. No people, no hands, no tools, no workshop interior, no text, no logos.
+
+3. **`hero-16x9.jpg` (Sosyal paylaşım, 16:9):**
+   > The same scene as a wide 16:9 photograph: a polished white marble slab with soft grey veins standing upright, a rough-cut dark granite block with black, bluish-grey and cream crystals in front of it. Place both stones in the middle third of the frame, with plain warm off-white background (around #f5f2eb) on both sides. Raking daylight from the left, long soft shadows to the right. Photorealistic, minimal, editorial product photography. No people, no tools, no workshop interior, no text, no logos.
+
+4. **`mermer-damar.jpg` (Mermer yakın plan, 2.1):**
+   > Photorealistic close-up of a polished white marble surface filling the entire 3:2 landscape frame, shot straight on. Thin, sharp dark-grey veins branch and join across a soft white and pale grey ground, with a few wider, softer grey clouds. Even, soft daylight with one gentle highlight on the polish; no reflections of objects. Very fine natural detail, colours true and very slightly warm. No slab edges, no objects, no text.
+
+5. **`mermer-detay.jpg` (Mermer detay, 2.2):**
+   > Photorealistic macro photograph of polished white marble, 2:3 portrait, shot straight on and filling the frame. Very fine, feathery light-grey veins drift and branch across a creamy white ground, with tiny crystalline sparkle visible in the stone. Soft, even daylight, true colours, very slightly warm. Very high detail. No slab edges, no objects, no text.
+
+6. **`granit-tane.jpg` (Granit yakın plan, 2.3 ve 2.4 kırpımı):**
+   > Photorealistic close-up of a polished dark granite surface filling the entire 1:1 square frame, shot straight on. Densely packed interlocking crystals: black, bluish-grey and cream-white grains of about 2 to 8 millimetres, with sharp edges and a few glints of mica. Soft, even daylight, no glare, true colours. Extremely sharp and detailed from corner to corner, so that a small area can be cropped and enlarged. No slab edges, no objects, no text.
 
 ## Bu site için çizilen görseller
 
 | Görsel | Konum | Kaynak | Lisans | Notlar ve düzenlemeler |
 |---|---|---|---|---|
 | `assets/img/favicon.svg` | Sekme simgesi | Bu site için çizildi | Siteyle aynı (özgün çizim) | Derintaş mavisi (`#1a2f55`) zemin üzerinde krem (`#f5f2eb`) “D” monogramı. |
-| Açılış görseli (`1.1`) | `index.html` (satır içi SVG) | Bu site için çizildi | Siteyle aynı (özgün çizim) | Yan ışıkta mermer levha ve koyu granit blok; ortak `#tex-marble-bold` ve `#tex-granite` SVG filtreleriyle üretildi. |
-| Mermer dokuları (`2.1`, `2.2`) | `index.html` (satır içi SVG) | Bu site için çizildi | Siteyle aynı (özgün çizim) | `feTurbulence`, `feColorMatrix`, `feComponentTransfer` ve `feBlend` kullanan `#tex-marble-bold` ve `#tex-marble-fine` filtreleriyle çizildi. |
-| Granit dokuları (`2.3`, `2.4`) | `index.html` (satır içi SVG) | Bu site için çizildi | Siteyle aynı (özgün çizim) | Ortak `userSpaceOnUse` `#tex-granite` filtresi; `2.4`, `2.3`’te çerçeveyle işaretli alanın yakınlaştırılmış `viewBox` görünümüdür. |
 | Mutfak tezgâhı krokisi (`3.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
 
 ## Yazı tipleri
@@ -19,5 +52,6 @@ Bu sitedeki tüm görseller doğrudan bu site için çizilmiştir; dışarıdan 
 
 ## Bilinçli olarak eklenmeyenler
 
-- **Sosyal paylaşım görseli (`og:image`):** Henüz hazırlanmadığı için `index.html` içinde çıkarıldı ve `TODO` yorumu bırakıldı.
+- **Video (`mermer-isik-dongu.mp4`):** İsteğe bağlıydı ve üretilmedi; eklenmedi.
 - **Atölye / iş galerisi fotoğrafları:** Müşteri onaylı gerçek iş fotoğrafları hazır olana kadar yer almıyor.
+- **Alan adı tam URL’si (`og:image`):** `index.html` içinde göreli `assets/img/paylasim-mermer-granit.jpg` yolu eklendi ve alan adı belli olunca tam URL’ye çevrilmesi için `TODO` yorumu bırakıldı.

@@ -82,14 +82,6 @@ button { font: inherit; color: inherit; }
 
 .num { font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -233,6 +225,7 @@ figcaption {
   background: var(--paper-deep);
   overflow: hidden;
 }
+.stone-frame img,
 .stone-frame svg {
   width: 100%;
   height: auto;
@@ -515,10 +508,11 @@ figcaption {
 }
 .loupe {
   position: absolute;
-  left: 52%;
-  top: 33%;
-  width: 30%;
-  height: 30%;
+  /* 2.4 kırpımıyla bire bir eşleşir: 1024×1024 kaynakta (112, 462, 450×450) */
+  left: 10.9375%;
+  top: 45.1172%;
+  width: 43.9453%;
+  height: 43.9453%;
   border: 1.5px solid #fbfaf6;
   box-shadow: 0 0 0 1px rgba(15, 29, 56, 0.7);
   pointer-events: none;
@@ -1048,8 +1042,7 @@ figcaption {
   .enquiry__actions,
   .routes,
   .sticky-bar,
-  .footer,
-  .svg-defs {
+  .footer {
     display: none !important;
   }
 

@@ -13,8 +13,12 @@
 <meta property="og:site_name" content="Derintaş Mermer, Granit, İnşaat">
 <meta property="og:title" content="Derintaş | Karabağlar’da mermer ve granit atölyesi">
 <meta property="og:description" content="İşinizi WhatsApp’tan yazın ya da atölyeyi arayın: 0533 030 62 37. Aşık Veysel Mahallesi, 5733/3 Sokak No: 36, Karabağlar, İzmir.">
-<!-- TODO: Sosyal paylaşım görseli (1200×630) hazırlandığında og:image, og:image:width, og:image:height ve og:image:alt etiketlerini alan adıyla tam URL olarak ekleyin; twitter:card değerini summary_large_image yapın. -->
-<meta name="twitter:card" content="summary">
+<!-- TODO: Alan adı kesinleştiğinde og:image içeriğini tam URL yapın (ör. https://alanadiniz.com/assets/img/paylasim-mermer-granit.jpg). -->
+<meta property="og:image" content="assets/img/paylasim-mermer-granit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soldan gelen yan ışık altında dik duran gri damarlı beyaz mermer levha ve önünde koyu, kaba kesim granit blok; yapay zekâyla üretilmiş temsili malzeme görseli.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
@@ -36,152 +40,6 @@
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-
-<!-- Ortak SVG filtre tanımları (tek sefer tanımlanır, sayfadaki doku görsellerinde yeniden kullanılır) -->
-<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <!-- Mermer: keskin, birbirine bağlanan koyu gri damarlar (1.1 ve 2.1) -->
-    <filter id="tex-marble-bold" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <!-- Yumuşak kalsit bulutlanması -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.008" numOctaves="3" seed="3" result="cloud"/>
-      <feColorMatrix in="cloud" type="matrix" values="
-        0.05 0 0 0 0.915
-        0.05 0 0 0 0.902
-        0.05 0 0 0 0.878
-        0    0 0 0 1" result="calcite"/>
-
-      <!-- Ana keskin damarlar (tek kanal R üzerinden 0.5 geçişli sırt/ridge eğrisi) -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.015" numOctaves="5" seed="14" result="n1"/>
-      <feColorMatrix in="n1" type="matrix" values="
-        1 0 0 0 0
-        1 0 0 0 0
-        1 0 0 0 0
-        0 0 0 0 1" result="n1g"/>
-      <feComponentTransfer in="n1g" result="vein1">
-        <feFuncR type="table" tableValues="0.99 0.99 0.99 0.99 0.99 0.98 0.98 0.97 0.94 0.76 0.26 0.74 0.94 0.97 0.98 0.99 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncG type="table" tableValues="0.99 0.99 0.99 0.99 0.99 0.98 0.98 0.97 0.94 0.77 0.27 0.75 0.94 0.97 0.98 0.99 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncB type="table" tableValues="0.99 0.99 0.99 0.99 0.99 0.98 0.98 0.97 0.95 0.79 0.30 0.77 0.95 0.97 0.98 0.99 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncA type="discrete" tableValues="1"/>
-      </feComponentTransfer>
-
-      <!-- İkincil ince dallanan damarlar -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.013 0.026" numOctaves="4" seed="27" result="n2"/>
-      <feColorMatrix in="n2" type="matrix" values="
-        1 0 0 0 0
-        1 0 0 0 0
-        1 0 0 0 0
-        0 0 0 0 1" result="n2g"/>
-      <feComponentTransfer in="n2g" result="vein2">
-        <feFuncR type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.96 0.84 0.52 0.85 0.97 0.99 1 1 1 1 1 1 1"/>
-        <feFuncG type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.96 0.85 0.53 0.86 0.97 0.99 1 1 1 1 1 1 1"/>
-        <feFuncB type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.97 0.86 0.56 0.87 0.97 0.99 1 1 1 1 1 1 1"/>
-        <feFuncA type="discrete" tableValues="1"/>
-      </feComponentTransfer>
-
-      <feBlend in="calcite" in2="vein1" mode="multiply" result="m1"/>
-      <feBlend in="m1" in2="vein2" mode="multiply"/>
-    </filter>
-
-    <!-- Mermer detay: tüy gibi dağılan ince, yumuşak gri damarlar (2.2) -->
-    <filter id="tex-marble-fine" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.01" numOctaves="3" seed="11" result="cloud"/>
-      <feColorMatrix in="cloud" type="matrix" values="
-        0.04 0 0 0 0.928
-        0.04 0 0 0 0.916
-        0.04 0 0 0 0.895
-        0    0 0 0 1" result="calcite"/>
-
-      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.023" numOctaves="5" seed="42" result="nf1"/>
-      <feColorMatrix in="nf1" type="matrix" values="
-        1 0 0 0 0
-        1 0 0 0 0
-        1 0 0 0 0
-        0 0 0 0 1" result="nf1g"/>
-      <feComponentTransfer in="nf1g" result="fine1">
-        <feFuncR type="table" tableValues="0.99 0.99 0.99 0.99 0.98 0.98 0.96 0.93 0.88 0.74 0.52 0.75 0.89 0.94 0.97 0.98 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncG type="table" tableValues="0.99 0.99 0.99 0.99 0.98 0.98 0.96 0.93 0.89 0.75 0.54 0.76 0.89 0.94 0.97 0.98 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncB type="table" tableValues="0.99 0.99 0.99 0.99 0.98 0.98 0.97 0.94 0.90 0.77 0.57 0.78 0.90 0.95 0.97 0.98 0.99 0.99 0.99 0.99 0.99"/>
-        <feFuncA type="discrete" tableValues="1"/>
-      </feComponentTransfer>
-
-      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.042" numOctaves="4" seed="63" result="nf2"/>
-      <feColorMatrix in="nf2" type="matrix" values="
-        1 0 0 0 0
-        1 0 0 0 0
-        1 0 0 0 0
-        0 0 0 0 1" result="nf2g"/>
-      <feComponentTransfer in="nf2g" result="fine2">
-        <feFuncR type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.95 0.86 0.72 0.87 0.96 0.98 0.99 1 1 1 1 1 1"/>
-        <feFuncG type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.95 0.87 0.73 0.88 0.96 0.98 0.99 1 1 1 1 1 1"/>
-        <feFuncB type="table" tableValues="1 1 1 1 1 1 0.99 0.98 0.96 0.88 0.75 0.89 0.96 0.98 0.99 1 1 1 1 1 1"/>
-        <feFuncA type="discrete" tableValues="1"/>
-      </feComponentTransfer>
-
-      <feBlend in="calcite" in2="fine1" mode="multiply" result="fm1"/>
-      <feBlend in="fm1" in2="fine2" mode="multiply"/>
-    </filter>
-
-    <!-- Granit: siyah, mavimsi gri ve krem taneler (1.1, 2.3 ve 2.4 aynı filtre ve koordinat uzayıyla) -->
-    <filter id="tex-granite" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="640" color-interpolation-filters="sRGB">
-      <!-- Koyu gri mineral zemin matrisi -->
-      <feTurbulence type="turbulence" baseFrequency="0.052" numOctaves="3" seed="11" result="gBase"/>
-      <feColorMatrix in="gBase" type="matrix" values="
-        0.42 0 0 0 0.19
-        0.44 0 0 0 0.21
-        0.48 0 0 0 0.24
-        0    0 0 0 1" result="matrix"/>
-
-      <!-- Krem feldspat taneleri (tek kanal R eşiklemesi) -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.068" numOctaves="2" seed="29" result="gCream"/>
-      <feColorMatrix in="gCream" type="matrix" values="
-        0 0 0 0 0.84
-        0 0 0 0 0.80
-        0 0 0 0 0.73
-        1 0 0 0 0" result="creamRaw"/>
-      <feComponentTransfer in="creamRaw" result="creamGrains">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 0.45 1 1 1 1"/>
-      </feComponentTransfer>
-
-      <!-- Siyah biyotit taneleri -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.064" numOctaves="2" seed="53" result="gBlack"/>
-      <feColorMatrix in="gBlack" type="matrix" values="
-        0 0 0 0 0.08
-        0 0 0 0 0.09
-        0 0 0 0 0.11
-        1 0 0 0 0" result="blackRaw"/>
-      <feComponentTransfer in="blackRaw" result="blackGrains">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0.15 0.92 1 1 1 1"/>
-      </feComponentTransfer>
-
-      <!-- Mavimsi gri kuvars kristalleri -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="81" result="gBlue"/>
-      <feColorMatrix in="gBlue" type="matrix" values="
-        0 0 0 0 0.56
-        0 0 0 0 0.62
-        0 0 0 0 0.69
-        1 0 0 0 0" result="blueRaw"/>
-      <feComponentTransfer in="blueRaw" result="blueGrains">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 0.22 0.95 1 1 1"/>
-      </feComponentTransfer>
-
-      <!-- İnce açık mineral parıltıları -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="1" seed="97" result="gSpeck"/>
-      <feColorMatrix in="gSpeck" type="matrix" values="
-        0 0 0 0 0.91
-        0 0 0 0 0.89
-        0 0 0 0 0.84
-        1 0 0 0 0" result="speckRaw"/>
-      <feComponentTransfer in="speckRaw" result="speckGrains">
-        <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0.45 1 1 1"/>
-      </feComponentTransfer>
-
-      <feComposite in="creamGrains" in2="matrix" operator="over" result="c1"/>
-      <feComposite in="blackGrains" in2="c1" operator="over" result="c2"/>
-      <feComposite in="blueGrains" in2="c2" operator="over" result="c3"/>
-      <feComposite in="speckGrains" in2="c3" operator="over"/>
-    </filter>
-  </defs>
-</svg>
 
 <header class="masthead">
   <div class="wrap masthead__inner">
@@ -222,132 +80,19 @@
 
       <figure class="hero__figure">
         <div class="stone-frame stone-frame--hero">
-          <svg viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Yan ışık alan, açık renk damarlı bir mermer levhanın önünde koyu, taneli bir granit blok; çizilmiş temsili malzeme dokusu.">
-            <defs>
-              <!-- Stüdyo arka planı ve yan ışık -->
-              <linearGradient id="hero-wall" x1="0" y1="0" x2="1" y2="0.45">
-                <stop offset="0%" stop-color="#e7e1d4"/>
-                <stop offset="52%" stop-color="#d5cec0"/>
-                <stop offset="100%" stop-color="#b9b1a2"/>
-              </linearGradient>
-              <linearGradient id="hero-plinth" x1="0" y1="0" x2="1" y2="0.2">
-                <stop offset="0%" stop-color="#d4cdc0"/>
-                <stop offset="58%" stop-color="#beb6a7"/>
-                <stop offset="100%" stop-color="#9f9788"/>
-              </linearGradient>
-              <!-- Mermer levha üzerindeki cilalı yan ışık yansıması -->
-              <linearGradient id="hero-marble-light" x1="0" y1="0.1" x2="1" y2="0.65">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
-                <stop offset="22%" stop-color="#ffffff" stop-opacity="0.12"/>
-                <stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset="78%" stop-color="#2c2924" stop-opacity="0.09"/>
-                <stop offset="100%" stop-color="#1e1c18" stop-opacity="0.26"/>
-              </linearGradient>
-              <!-- Cilalı çapraz parlama şeridi -->
-              <linearGradient id="hero-marble-sheen" x1="0.1" y1="0" x2="0.85" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset="38%" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset="48%" stop-color="#ffffff" stop-opacity="0.24"/>
-                <stop offset="56%" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-              <!-- Granit bloğun mermer levhaya düşen gölgesi -->
-              <linearGradient id="hero-cast-slab" x1="0" y1="0" x2="1" y2="0.15">
-                <stop offset="0%" stop-color="#1c1d20" stop-opacity="0.44"/>
-                <stop offset="68%" stop-color="#1c1d20" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#1c1d20" stop-opacity="0"/>
-              </linearGradient>
-              <!-- Granit bloğun zemine düşen gölgesi -->
-              <linearGradient id="hero-cast-floor" x1="0" y1="0" x2="1" y2="0.1">
-                <stop offset="0%" stop-color="#1a1a1c" stop-opacity="0.52"/>
-                <stop offset="65%" stop-color="#1a1a1c" stop-opacity="0.24"/>
-                <stop offset="100%" stop-color="#1a1a1c" stop-opacity="0"/>
-              </linearGradient>
-              <!-- Granit yüzleri için yan ışık gölgelemeleri -->
-              <linearGradient id="hero-granite-top" x1="0" y1="0" x2="1" y2="0.6">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
-                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#0f1520" stop-opacity="0.14"/>
-              </linearGradient>
-              <linearGradient id="hero-granite-front" x1="0" y1="0" x2="1" y2="0.2">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
-                <stop offset="45%" stop-color="#12161e" stop-opacity="0.18"/>
-                <stop offset="100%" stop-color="#0d1118" stop-opacity="0.40"/>
-              </linearGradient>
-              <linearGradient id="hero-granite-side" x1="0" y1="0" x2="0.6" y2="1">
-                <stop offset="0%" stop-color="#0d1118" stop-opacity="0.48"/>
-                <stop offset="100%" stop-color="#080b10" stop-opacity="0.68"/>
-              </linearGradient>
-
-              <clipPath id="clip-hero-marble">
-                <rect x="206" y="48" width="514" height="432"/>
-              </clipPath>
-              <clipPath id="clip-hero-granite-top">
-                <polygon points="84,322 158,284 446,284 374,322"/>
-              </clipPath>
-              <clipPath id="clip-hero-granite-front">
-                <polygon points="84,322 374,322 374,536 84,536"/>
-              </clipPath>
-              <clipPath id="clip-hero-granite-side">
-                <polygon points="374,322 446,284 446,492 374,536"/>
-              </clipPath>
-            </defs>
-
-            <!-- Arka duvar ve zemin düzlemi -->
-            <rect width="800" height="476" fill="url(#hero-wall)"/>
-            <rect y="476" width="800" height="124" fill="url(#hero-plinth)"/>
-            <line x1="0" y1="476" x2="800" y2="476" stroke="#9e9687" stroke-opacity="0.5" stroke-width="1"/>
-
-            <!-- Mermer levhanın duvara ve zemine düşen yan gölgesi -->
-            <polygon points="720,48 756,64 756,496 720,480" fill="#5e594f" fill-opacity="0.28"/>
-            <polygon points="206,480 720,480 756,496 244,496" fill="#4f4a41" fill-opacity="0.22"/>
-
-            <!-- Mermer levhanın sol kesim kalınlığı (ışık alan ince kenar) -->
-            <polygon points="196,54 206,48 206,480 196,474" fill="#f3efe7"/>
-            <line x1="196" y1="54" x2="196" y2="474" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
-
-            <!-- Mermer levha ön yüzü (ortak #tex-marble-bold filtresi) -->
-            <g clip-path="url(#clip-hero-marble)">
-              <rect x="110" y="-40" width="720" height="620" transform="rotate(-18 460 264)" filter="url(#tex-marble-bold)"/>
-              <rect x="206" y="48" width="514" height="432" fill="url(#hero-marble-light)"/>
-              <rect x="206" y="48" width="514" height="432" fill="url(#hero-marble-sheen)"/>
-              <!-- Granit bloğun mermer levhaya düşen çapraz yan ışık gölgesi -->
-              <polygon points="446,284 614,344 614,480 446,480" fill="url(#hero-cast-slab)"/>
-            </g>
-            <!-- Mermer levha ince kenar parıltısı -->
-            <line x1="206" y1="48" x2="720" y2="48" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
-            <line x1="206" y1="48" x2="206" y2="480" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"/>
-            <line x1="720" y1="48" x2="720" y2="480" stroke="#423e38" stroke-opacity="0.32" stroke-width="1"/>
-
-            <!-- Granit bloğun zemine düşen gölgesi -->
-            <polygon points="374,536 446,492 642,520 570,564 114,564 84,536" fill="url(#hero-cast-floor)"/>
-
-            <!-- Koyu granit blok: üst yüz (ortak #tex-granite filtresi) -->
-            <g clip-path="url(#clip-hero-granite-top)">
-              <rect x="0" y="0" width="600" height="600" filter="url(#tex-granite)"/>
-              <polygon points="84,322 158,284 446,284 374,322" fill="url(#hero-granite-top)"/>
-            </g>
-
-            <!-- Koyu granit blok: ön yüz -->
-            <g clip-path="url(#clip-hero-granite-front)">
-              <rect x="0" y="0" width="600" height="600" filter="url(#tex-granite)"/>
-              <polygon points="84,322 374,322 374,536 84,536" fill="url(#hero-granite-front)"/>
-            </g>
-
-            <!-- Koyu granit blok: gölgede kalan sağ yan yüz -->
-            <g clip-path="url(#clip-hero-granite-side)">
-              <rect x="0" y="0" width="600" height="600" filter="url(#tex-granite)"/>
-              <polygon points="374,322 446,284 446,492 374,536" fill="url(#hero-granite-side)"/>
-            </g>
-
-            <!-- Granit bloğun yan ışık alan keskin pah kenarları -->
-            <polyline points="84,536 84,322 158,284 446,284" fill="none" stroke="#e4ded2" stroke-opacity="0.42" stroke-width="1.2"/>
-            <line x1="84" y1="322" x2="374" y2="322" stroke="#ebe5d9" stroke-opacity="0.35" stroke-width="1.2"/>
-            <line x1="374" y1="322" x2="446" y2="284" stroke="#d5cfc3" stroke-opacity="0.2" stroke-width="1"/>
-            <line x1="374" y1="322" x2="374" y2="536" stroke="#0c0f15" stroke-opacity="0.55" stroke-width="1"/>
-          </svg>
+          <picture>
+            <source media="(min-width: 36em)" type="image/webp"
+              srcset="assets/img/mermer-granit-yan-isik-760.webp 760w, assets/img/mermer-granit-yan-isik-1100.webp 1100w, assets/img/mermer-granit-yan-isik-1200.webp 1200w"
+              sizes="(min-width: 82.5em) 620px, (min-width: 56em) 50vw, calc(100vw - 64px)"
+              width="1200" height="896">
+            <img src="assets/img/mermer-granit-yan-isik-kare-600.webp"
+              srcset="assets/img/mermer-granit-yan-isik-kare-600.webp 600w, assets/img/mermer-granit-yan-isik-kare-1024.webp 1024w"
+              sizes="calc(100vw - 32px)" width="1024" height="1024"
+              alt="Soldan gelen yan ışık altında dik duran cilalı, gri damarlı beyaz mermer levha ve önünde koyu renk, kaba kesim granit blok."
+              fetchpriority="high" decoding="async">
+          </picture>
         </div>
-        <figcaption><span class="fig-no">1.1</span> Yan ışıkta mermer levha ve granit blok. Çizilmiş temsili malzeme dokusu; atölyemize ait bir iş ya da stok değildir.</figcaption>
+        <figcaption><span class="fig-no">1.1</span> Yan ışıkta mermer levha ve granit blok. Yapay zekâyla üretilmiş temsili malzeme görseli; atölyemize ait bir iş ya da stok değildir.</figcaption>
       </figure>
     </div>
 
@@ -382,19 +127,14 @@
     <article class="stone stone--marble" aria-labelledby="mermer-baslik">
       <figure class="stone__main">
         <div class="stone-frame">
-          <svg viewBox="0 0 900 600" width="900" height="600" role="img" aria-label="Beyaz mermer yüzeyinde birbirine bağlanan koyu gri, ince ve keskin damarlar; çizilmiş yakın plan doku.">
-            <defs>
-              <linearGradient id="marble-main-light" x1="0" y1="0" x2="1" y2="0.85">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-                <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#25231f" stop-opacity="0.12"/>
-              </linearGradient>
-            </defs>
-            <rect x="-140" y="-140" width="1180" height="880" transform="rotate(-16 450 300)" filter="url(#tex-marble-bold)"/>
-            <rect width="900" height="600" fill="url(#marble-main-light)"/>
-          </svg>
+          <img src="assets/img/mermer-damar-yakin-896.webp"
+            srcset="assets/img/mermer-damar-yakin-640.webp 640w, assets/img/mermer-damar-yakin-896.webp 896w"
+            sizes="(min-width: 82.5em) 592px, (min-width: 60em) 46vw, calc(100vw - 32px)"
+            width="896" height="1200"
+            alt="Cilalı beyaz mermer yüzeyine yakın plan: açık zemin üzerinde dallanıp birleşen keskin koyu gri damarlar ve yer yer yumuşak gri bulutlanmalar."
+            loading="lazy" decoding="async">
         </div>
-        <figcaption><span class="fig-no">2.1</span> Beyaz mermerde koyu, keskin damarlar. Çizilmiş doku örneği.</figcaption>
+        <figcaption><span class="fig-no">2.1</span> Beyaz mermerde koyu, keskin damarlar. Yapay zekâyla üretilmiş temsili malzeme görseli.</figcaption>
       </figure>
       <div class="stone__text">
         <h3 id="mermer-baslik"><span class="stone__name">Mermer</span> <span class="stone__trait">Damarıyla tanınır.</span></h3>
@@ -402,18 +142,14 @@
       </div>
       <figure class="stone__detail">
         <div class="stone-frame">
-          <svg viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Açık renk mermerde tüy gibi dağılan ince gri damarlar; çizilmiş yakın plan doku.">
-            <defs>
-              <linearGradient id="marble-detail-light" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
-                <stop offset="100%" stop-color="#2b2823" stop-opacity="0.08"/>
-              </linearGradient>
-            </defs>
-            <rect x="-120" y="-80" width="640" height="760" transform="rotate(14 200 300)" filter="url(#tex-marble-fine)"/>
-            <rect width="400" height="600" fill="url(#marble-detail-light)"/>
-          </svg>
+          <img src="assets/img/mermer-damar-detay-450.webp"
+            srcset="assets/img/mermer-damar-detay-450.webp 450w, assets/img/mermer-damar-detay-896.webp 896w"
+            sizes="(min-width: 60em) 250px, (min-width: 24em) 352px, calc(100vw - 32px)"
+            width="896" height="1200"
+            alt="Krem beyazı mermer yüzeyinde ince, tüy gibi dağılan açık gri bulutlu damarlar ve hafif kristal parıltıları, yakın plan."
+            loading="lazy" decoding="async">
         </div>
-        <figcaption><span class="fig-no">2.2</span> Aynı tür mermerde daha ince, dağınık damarlar. Çizilmiş doku örneği.</figcaption>
+        <figcaption><span class="fig-no">2.2</span> Aynı tür mermerde daha ince, bulutlu damarlar. Yapay zekâyla üretilmiş temsili malzeme görseli.</figcaption>
       </figure>
     </article>
 
@@ -424,26 +160,29 @@
       </div>
       <figure class="stone__main">
         <div class="frame stone-frame">
-          <svg viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Koyu renk granit yüzeyi: gri zemin üzerinde siyah, mavimsi gri ve krem renkli sık taneler; sağ orta bölümde ince çerçeveyle işaretli alan, çizilmiş doku.">
-            <rect x="0" y="0" width="600" height="600" filter="url(#tex-granite)"/>
-          </svg>
+          <img src="assets/img/granit-tane-yakin-1000.webp"
+            srcset="assets/img/granit-tane-yakin-600.webp 600w, assets/img/granit-tane-yakin-1000.webp 1000w, assets/img/granit-tane-yakin-1024.webp 1024w"
+            sizes="(min-width: 82.5em) 695px, (min-width: 60em) 54vw, calc(100vw - 32px)"
+            width="1024" height="1024"
+            alt="Cilalı koyu granit yüzeyine yakın plan: siyah, mavimsi gri ve krem renkli iç içe geçmiş sık taneler; sol alt bölümde ince çerçeveyle işaretli alan."
+            loading="lazy" decoding="async">
           <span class="loupe" aria-hidden="true"></span>
         </div>
-        <figcaption><span class="fig-no">2.3</span> Koyu granit, yakın plan. Çizilmiş doku örneği.</figcaption>
+        <figcaption><span class="fig-no">2.3</span> Koyu granit, yakın plan. Yapay zekâyla üretilmiş temsili malzeme görseli.</figcaption>
       </figure>
       <figure class="stone__detail">
         <div class="stone-frame">
-          <!-- 2.3'te işaretli alanla bire bir eşleşen yakınlaştırılmış viewBox (x=312, y=198, w=180, h=180) -->
-          <svg viewBox="312 198 180 180" width="600" height="600" role="img" aria-label="Granitte siyah, mavimsi gri ve krem renkli tanelerin büyütülmüş görünümü; 2.3’te işaretli alanın çizilmiş yakın planı.">
-            <rect x="0" y="0" width="600" height="600" filter="url(#tex-granite)"/>
-          </svg>
+          <img src="assets/img/granit-tane-detay-450.webp"
+            width="450" height="450"
+            alt="2.3’te sol alt bölümde çerçeveyle işaretli granit alanının yakın görünümü: koyu siyah, mavimsi gri ve benekli krem renkli iri mineral taneleri."
+            loading="lazy" decoding="async">
         </div>
-        <figcaption><span class="fig-no">2.4</span> 2.3’te çerçeveyle işaretli alanın büyütülmüş görünümü: siyah, mavimsi gri ve krem taneler. Çizilmiş doku.</figcaption>
+        <figcaption><span class="fig-no">2.4</span> 2.3’te çerçeveyle işaretli alanın bire bir yakın görünümü: siyah, mavimsi gri ve krem taneler. Yapay zekâyla üretilmiş temsili malzeme görseli.</figcaption>
       </figure>
     </article>
 
     <div class="wrap">
-      <p class="materials__note">Bu bölümdeki görseller malzemeyi tanıtmak için çizilmiş örnek dokulardır; fotoğraf değildir, atölyedeki stoğu ya da yaptığımız bir işi göstermez. Renk, desen ve yüzeyi işinize göre birlikte konuşuruz.</p>
+      <p class="materials__note">Bu bölümdeki görseller malzemeyi tanıtmak için yapay zekâyla üretilmiş temsili görsellerdir; gerçek taş fotoğrafı değildir, atölyedeki stoğu ya da yaptığımız bir işi göstermez. Renk, desen ve yüzeyi işinize göre birlikte konuşuruz.</p>
     </div>
   </section>
 
@@ -600,7 +339,7 @@
       <div class="footer__credits">
         <p class="footer__credits-title">Görseller</p>
         <ul>
-          <li>Açılış görseli (1.1) ile mermer ve granit dokuları (2.1–2.4) bu sayfa için çizilmiş temsili malzeme dokularıdır; fotoğraf değildir ve atölyeye ait bir iş ya da stok göstermez.</li>
+          <li>Açılış görseli (1.1), sosyal paylaşım görseli ile mermer ve granit görselleri (2.1–2.4) Google Gemini ile üretilmiş temsili malzeme görselleridir; fotoğraf değildir ve atölyeye ait bir iş ya da stok göstermez.</li>
           <li>Tezgâh krokisi (3.1) bu sayfa için çizilmiştir.</li>
         </ul>
       </div>
