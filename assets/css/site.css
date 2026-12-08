@@ -638,7 +638,223 @@ figcaption {
   max-width: 44ch;
 }
 
-/* ---------- 04 · Teklif ve iletişim ---------- */
+/* ---------- 04 · Referanslar ---------- */
+.reference {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+}
+.ref__meta {
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ref__overview {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(1.75rem, 3.5vw, 3rem);
+}
+.ref__story {
+  display: grid;
+  gap: 1rem;
+  max-width: 52ch;
+  align-content: start;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.ref-facts {
+  border-top: 1px solid var(--line);
+}
+.ref-facts__item {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 32%) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.ref-facts dt {
+  font-size: var(--step--1);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ref-facts dd {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+.ref-facts .num {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+.ref-gallery {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.ref-gallery__grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+.ref-gallery__link {
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+.ref-gallery__link img {
+  width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ref-gallery__link img { transition: transform 0.25s ease; }
+  .ref-gallery__link:hover img { transform: scale(1.012); }
+}
+
+.ref-press {
+  margin-top: clamp(2.25rem, 5vw, 3.75rem);
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+}
+.ref-press__title {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ref-press__list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+}
+.ref-press__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+@media (min-width: 44em) {
+  .ref-gallery__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: clamp(1.75rem, 3.2vw, 2.75rem);
+    align-items: start;
+  }
+  .ref-gallery__item--5 { grid-column: span 5; }
+  .ref-gallery__item--7 { grid-column: span 7; }
+  .ref-gallery__item--4 { grid-column: span 4; }
+  .ref-gallery__item--6 { grid-column: span 6; }
+}
+
+@media (min-width: 56em) {
+  .ref__overview {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  .ref__story { grid-column: 1 / 7; }
+  .ref-facts { grid-column: 8 / 13; }
+  .ref-press {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+  .ref-press__title { grid-column: 1 / 4; }
+  .ref-press__list { grid-column: 4 / 13; column-gap: 2rem; }
+}
+
+/* ---------- Lightbox (kademeli iyileştirme) ---------- */
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-blue);
+  width: min(1120px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow: visible;
+}
+.lightbox::backdrop {
+  background: rgba(15, 21, 32, 0.9);
+}
+.lightbox__frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  max-height: calc(100dvh - 24px);
+}
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.lightbox__count {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--on-blue-soft);
+}
+.lightbox__controls {
+  display: flex;
+  gap: 0.5rem;
+}
+.lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: var(--blue-fill);
+  color: var(--on-blue);
+  border: 1px solid rgba(247, 245, 239, 0.35);
+  border-radius: 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lightbox__btn:hover {
+  background: var(--blue-deep);
+  border-color: var(--on-blue);
+}
+.lightbox__btn:focus-visible {
+  outline: 2px solid var(--on-blue);
+  outline-offset: 2px;
+}
+.lightbox__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100dvh - 156px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #141413;
+}
+.lightbox__caption {
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--on-blue);
+  max-width: 72ch;
+}
+
+/* ---------- 05 · Teklif ve iletişim ---------- */
 .enquiry {
   padding-block: var(--section);
   background: var(--paper-deep);
@@ -824,7 +1040,7 @@ figcaption {
   }
 }
 
-/* ---------- 05 · Atölyenin yeri ---------- */
+/* ---------- 06 · Atölyenin yeri ---------- */
 .find {
   padding-block: var(--section);
 }
@@ -1053,6 +1269,18 @@ figcaption {
   margin-top: 0.45rem;
 }
 
+.footer__made {
+  margin-top: var(--gap);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+.footer__made a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 10px;
+}
+
 @media (min-width: 56em) {
   .footer__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -1137,6 +1365,8 @@ figcaption {
   .nav,
   .hero,
   .materials,
+  .ref-gallery,
+  .lightbox,
   .examples__messages,
   .enquiry__actions,
   .routes,
