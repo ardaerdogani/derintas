@@ -53,7 +53,7 @@
       if (id) linkById[id] = link;
     });
 
-    var trackedSections = ["atolye", "malzemeler", "uygulamalar", "teklif", "iletisim"]
+    var trackedSections = ["atolye", "malzemeler", "uygulamalar", "referanslar", "teklif", "iletisim"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -155,7 +155,7 @@
     syncStickyBar();
   }
 
-  /* 4 · Tezgâh krokisi (4.1) görünüm alanına girince bir kez çizilir */
+  /* 4 · Tezgâh krokisi (5.1) görünüm alanına girince bir kez çizilir */
   var sketch = document.querySelector(".sketch");
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -208,6 +208,81 @@
       } else if (motionQuery.addListener) {
         motionQuery.addListener(onMotionChange);
       }
+    }
+  }
+
+  /* 5 · Referans galerisi büyütme görünümü (lightbox) */
+  var lbLinks = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+  if (lbLinks.length) {
+    var testDialog = document.createElement("dialog");
+    if (typeof testDialog.showModal === "function") {
+      var dialog = document.createElement("dialog");
+      dialog.className = "lightbox";
+      dialog.setAttribute("aria-label", "Fotoğraf görünümü");
+      dialog.innerHTML =
+        '<div class="lightbox__frame">' +
+          '<div class="lightbox__bar">' +
+            '<span class="lightbox__count num" aria-live="polite"></span>' +
+            '<div class="lightbox__controls">' +
+              '<button class="lightbox__btn" type="button" data-lb-prev aria-label="Önceki fotoğraf">← Önceki</button>' +
+              '<button class="lightbox__btn" type="button" data-lb-next aria-label="Sonraki fotoğraf">Sonraki →</button>' +
+              '<button class="lightbox__btn" type="button" data-lb-close aria-label="Kapat">Kapat</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lightbox__media"><img class="lightbox__img" alt=""></div>' +
+          '<p class="lightbox__caption"></p>' +
+        '</div>';
+      document.body.appendChild(dialog);
+
+      var imgEl = dialog.querySelector(".lightbox__img");
+      var capEl = dialog.querySelector(".lightbox__caption");
+      var countEl = dialog.querySelector(".lightbox__count");
+      var prevBtn = dialog.querySelector("[data-lb-prev]");
+      var nextBtn = dialog.querySelector("[data-lb-next]");
+      var closeBtn = dialog.querySelector("[data-lb-close]");
+      var current = 0;
+      var lastTrigger = null;
+
+      function showLightbox(index) {
+        current = (index + lbLinks.length) % lbLinks.length;
+        var link = lbLinks[current];
+        var thumb = link.querySelector("img");
+        var fig = link.closest("figure");
+        var figcap = fig ? fig.querySelector("figcaption") : null;
+
+        imgEl.src = link.getAttribute("href");
+        imgEl.alt = thumb ? thumb.getAttribute("alt") || "" : "";
+        capEl.textContent = figcap ? figcap.textContent.trim() : "";
+        countEl.textContent = (current + 1) + " / " + lbLinks.length;
+      }
+
+      lbLinks.forEach(function (link, idx) {
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          lastTrigger = link;
+          showLightbox(idx);
+          dialog.showModal();
+          closeBtn.focus();
+        });
+      });
+
+      prevBtn.addEventListener("click", function () { showLightbox(current - 1); });
+      nextBtn.addEventListener("click", function () { showLightbox(current + 1); });
+      closeBtn.addEventListener("click", function () { dialog.close(); });
+
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); showLightbox(current - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); showLightbox(current + 1); }
+      });
+
+      dialog.addEventListener("close", function () {
+        if (lastTrigger) lastTrigger.focus();
+      });
     }
   }
 })();

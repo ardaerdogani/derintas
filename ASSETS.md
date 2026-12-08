@@ -1,6 +1,6 @@
 # Görsel ve yazı tipi kaydı (ASSETS)
 
-Bu sitedeki taş ve uygulama görselleri (1.1, sosyal paylaşım görseli, 2.1–2.6 ve 3.1–3.6) **yapay zekâyla üretilmiş** temsili görsellerdir; diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. Hiçbir görsel atölyeyi, çalışanları, stoğu veya geçmişte tamamlanmış gerçek bir işi göstermez; 3.1–3.6 yalnızca atölyenin ölçünüze göre yapabileceği işlere örnektir.
+Bu sitedeki taş ve uygulama görselleri (1.1, sosyal paylaşım görseli, 2.1–2.6 ve 3.1–3.6) **yapay zekâyla üretilmiş** temsili görsellerdir; 4.1–4.8 ise mermerlerinin tamamı Derintaş tarafından tedarik edilen Saruhan Bey Camii’ne ait referans fotoğraflarıdır. Diğer görseller doğrudan bu site için çizilmiştir. Harici CDN ya da üçüncü taraf istek kullanılmaz. 1.1, 2.1–2.6 ve 3.1–3.6 atölyeyi, çalışanları, stoğu veya geçmişte tamamlanmış gerçek bir işi göstermez; 3.1–3.6 yalnızca atölyenin ölçünüze göre yapabileceği işlere örnektir.
 
 ## Yapay zekâyla üretilen görseller
 
@@ -70,6 +70,19 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 14. **`uygulama-pencere-mermer.jpg` (Uygulama 3.6, `IMAGE-PROMPTS.md` #15):**
     > Photorealistic interior photograph, 4:3 landscape, of a bright bedroom corner in a Turkish apartment. A deep white marble window sill with soft grey veins under a large window, and a matching marble threshold at the open balcony door, both with clean, slightly rounded front edges. Light sheer curtains, a potted plant on the sill, plain walls, daylight streaming in. The view outside is soft and out of focus. No people, no text, no logos.
 
+## Referans fotoğrafları (Saruhan Bey Camii)
+
+| Görsel (çıktılar) | Konum | Kaynak / sahiplik | Düzenlemeler |
+|---|---|---|---|
+| `assets/img/saruhan-dis-cephe-revak-640.webp`<br>`assets/img/saruhan-dis-cephe-revak-1000.webp`<br>`assets/img/saruhan-dis-cephe-revak-1376.webp` | Referans `4.1` (dış cephe revakları) | Derintaş’ın kendi fotoğrafı (`02`) | Gemini ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-insaat-teslimat-560.webp`<br>`assets/img/saruhan-insaat-teslimat-860.webp`<br>`assets/img/saruhan-insaat-teslimat-1152.webp` | Referans `4.2` (şantiyeye mermer teslimatı) | Derintaş’ın kendi fotoğrafı (`01`) | Grok ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-mukarnas-detay-640.webp`<br>`assets/img/saruhan-mukarnas-detay-1000.webp`<br>`assets/img/saruhan-mukarnas-detay-1376.webp` | Referans `4.3` (beyaz mermer mukarnas oyması) | Derintaş’ın kendi fotoğrafı (`04`) | Gemini ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-tac-kapi-yapim-440.webp`<br>`assets/img/saruhan-tac-kapi-yapim-768.webp` | Referans `4.4` (montaj aşamasında taç kapı) | Derintaş’ın kendi fotoğrafı (`03`) | Gemini ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-tac-kapi-440.webp`<br>`assets/img/saruhan-tac-kapi-720.webp` | Referans `4.5` (tamamlanan taç kapı) | Derintaş’ın kendi fotoğrafı (`05`) | Grok ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-tac-kapi-basamak-480.webp`<br>`assets/img/saruhan-tac-kapi-basamak-864.webp` | Referans `4.6` (dışarıdan taç kapı ve yeşil mermer basamaklar) | Derintaş tarafından çekilmedi; izin bekleniyor. | — |
+| `assets/img/saruhan-ic-mahfil-560.webp`<br>`assets/img/saruhan-ic-mahfil-860.webp`<br>`assets/img/saruhan-ic-mahfil-1152.webp` | Referans `4.7` (iç mekân, kadınlar mahfili ve hat panoları) | Derintaş’ın kendi fotoğrafı (`06`) | Grok ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+| `assets/img/saruhan-ic-kubbe-560.webp`<br>`assets/img/saruhan-ic-kubbe-860.webp`<br>`assets/img/saruhan-ic-kubbe-1152.webp` | Referans `4.8` (iç mekân, tek kubbe ve avize) | Derintaş’ın kendi fotoğrafı (`07`) | Grok ile yapay zekâ rötuşu yapıldı; WebP olarak boyutlandırıldı. |
+
 ## Bu site için çizilen görseller
 
 | Görsel | Konum | Kaynak | Lisans | Notlar ve düzenlemeler |
@@ -77,7 +90,7 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 | `assets/img/favicon.svg` | Sekme simgesi (ana) | Bu site için çizildi | Siteyle aynı (özgün çizim) | Derintaş mavisi (`#1a2f55`) zemin üzerinde krem (`#f5f2eb`) “D” monogramı. |
 | `assets/img/favicon-96.png` | Sekme ve arama simgesi (`96×96`) | `assets/img/favicon.svg`’den türetildi | Siteyle aynı (özgün çizim) | Python Pillow (12.3.0) ile 16× üst örnekleme ve Lanczos küçültmeyle `96×96` PNG olarak üretildi; yuvarlatılmış köşeler ve saydamlık korundu. |
 | `assets/img/apple-touch-icon.png` | Apple ana ekran simgesi (`180×180`) | `assets/img/favicon.svg`’den türetildi | Siteyle aynı (özgün çizim) | Python Pillow (12.3.0) ile `180×180` opak PNG olarak üretildi; iOS köşe maskelemesine uyumlu olması için dış köşeler tam `#1a2f55` zeminle dolduruldu. |
-| Mutfak tezgâhı krokisi (`4.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
+| Mutfak tezgâhı krokisi (`5.1`) | `index.html` (satır içi SVG) | Önceki siteden devralındı (bu site için çizildi) | Siteyle aynı (özgün çizim) | L tipi tezgâh krokisi; kâğıt, çizgi ve ölçü renkleri CSS tasarım belirteçlerine bağlandı. |
 
 ## Yazı tipleri
 
@@ -87,5 +100,5 @@ Kaynak istemler (Google Gemini, 2026-12-07):
 ## Bilinçli olarak eklenmeyenler
 
 - **Video (`mermer-isik-dongu.mp4`):** İsteğe bağlıydı ve üretilmedi; eklenmedi.
-- **Atölye / iş galerisi fotoğrafları:** Müşteri onaylı gerçek iş fotoğrafları hazır olana kadar yer almıyor.
+- **Diğer iş galerileri:** Saruhan Bey Camii dışındaki işler için onaylı fotoğraflar hazır olana kadar yer almıyor.
 - **Alan adı tam URL’si (`og:image`):** `index.html` içinde göreli `assets/img/paylasim-mermer-granit.jpg` yolu eklendi ve alan adı belli olunca tam URL’ye çevrilmesi için `TODO` yorumu bırakıldı.
