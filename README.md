@@ -9,7 +9,7 @@ Karabağlar, İzmir’deki Derintaş Mermer, Granit, İnşaat atölyesinin tek s
 
 ## Dosyalar
 
-- `index.html` — Ana sayfa (4 bölüm: 01 Atölye, 02 Malzemeler, 03 Teklif ve iletişim, 04 Atölyenin yeri); `assets/img/` içindeki üretilmiş taş görselleri ve satır içi SVG tezgâh krokisi.
+- `index.html` — Ana sayfa (6 bölüm: 01 Atölye, 02 Malzemeler, 03 Uygulamalar, 04 Referanslar, 05 Teklif, 06 Atölyenin yeri); `assets/img/` içindeki üretilmiş taş görselleri ve satır içi SVG tezgâh krokisi.
 - `assets/css/site.css` — Tasarım belirteçleri (`:root`), duyarlı düzen, `prefers-color-scheme: dark` koyu tema ve `@media print` yazdırma stili.
 - `assets/js/site.js` — İsteğe bağlı kademeli iyileştirmeler: “Adresi kopyala” düğmesi, üst menüde `aria-current`, `< 36em` sabit alt çubuk ve görünür olunca bir kez çizilen tezgâh krokisi. Sayfa JavaScript kapalıyken de eksiksiz çalışır.
 - `assets/img/favicon.svg` — Derintaş mavisinde “D” monogramı.
@@ -17,6 +17,7 @@ Karabağlar, İzmir’deki Derintaş Mermer, Granit, İnşaat atölyesinin tek s
 - `robots.txt` ve `sitemap.xml` — Arama motorları için tarama ve site haritası dosyaları.
 - `google0f17736539b2a173.html` ve `google312119a0a827b89b.html` — Google Search Console doğrulama dosyaları.
 - `ASSETS.md` — Görsel ve yazı tipi kaynak/lisans kaydı.
+- `AGENTS.md` (ve onu gösteren `CLAUDE.md`, `GEMINI.md`) — AI asistanları için çalışma kuralları.
 
 ## Yerelde görüntüleme
 
