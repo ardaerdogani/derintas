@@ -15,7 +15,7 @@ Karabağlar, İzmir’deki Derintaş Mermer, Granit, İnşaat atölyesinin tek s
 - `assets/img/favicon.svg` — Derintaş mavisinde “D” monogramı.
 - `404.html` — Aynı görünümde Türkçe 404 sayfası.
 - `robots.txt` ve `sitemap.xml` — Arama motorları için tarama ve site haritası dosyaları.
-- `google0f17736539b2a173.html` ve `google312119a0a827b89b.html` — Google Search Console doğrulama dosyaları.
+- `google0f17736539b2a173.html`, `google312119a0a827b89b.html` ve `google926784dadfe1e1ec.html` — Google Search Console doğrulama dosyaları.
 - `ASSETS.md` — Görsel ve yazı tipi kaynak/lisans kaydı.
 - `AGENTS.md` (ve onu gösteren `CLAUDE.md`, `GEMINI.md`) — AI asistanları için çalışma kuralları.
 
